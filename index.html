@@ -699,18 +699,30 @@
       const scale = Math.min(1 + noCount * 0.08, 1.55);
       yesBtn.style.transform = `scale(${scale})`;
 
-      // Move No button to a safe random position inside viewport
+      // Move No button within the lower area of the card so it never jumps too far on mobile
       noBtn.classList.add('dodging');
-      const padding = 20;
+      const cardRect = askCard.getBoundingClientRect();
       const btnRect = noBtn.getBoundingClientRect();
-      const maxX = Math.max(padding, window.innerWidth - btnRect.width - padding);
-      const maxY = Math.max(padding, window.innerHeight - btnRect.height - padding);
+      const pad = 16;
 
-      const randomX = padding + Math.random() * (maxX - padding);
-      const randomY = padding + Math.random() * (maxY - padding);
+      const minX = Math.max(pad, cardRect.left + pad);
+      const maxX = Math.min(window.innerWidth - btnRect.width - pad, cardRect.right - btnRect.width - pad);
+      const minY = Math.max(pad, cardRect.top + cardRect.height * 0.5);
+      const maxY = Math.min(window.innerHeight - btnRect.height - pad, cardRect.bottom - btnRect.height - pad);
 
-      noBtn.style.left = `${randomX}px`;
-      noBtn.style.top = `${randomY}px`;
+      const safeMaxX = Math.max(minX, maxX);
+      const safeMaxY = Math.max(minY, maxY);
+
+      let randomX = minX + Math.random() * (safeMaxX - minX);
+      let randomY = minY + Math.random() * (safeMaxY - minY);
+
+      // Ensure a noticeable but gentle hop from current position
+      if (Math.hypot(randomX - btnRect.left, randomY - btnRect.top) < 35 && safeMaxX > minX) {
+        randomX = btnRect.left > (minX + safeMaxX) / 2 ? minX + 8 : safeMaxX - 8;
+      }
+
+      noBtn.style.left = `${Math.round(randomX)}px`;
+      noBtn.style.top = `${Math.round(randomY)}px`;
     }
 
     noBtn.addEventListener('mouseenter', dodgeNoButton);
