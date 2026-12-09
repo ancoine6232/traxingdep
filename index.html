@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gửi công chúa Trà 🎀💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-1: #fff5f8;
+      --bg-2: #ffe3ee;
+      --bg-3: #fff0d9;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --primary: #ff5789;
+      --primary-hover: #ff3872;
+      --primary-glow: rgba(255, 87, 137, 0.35);
+      --text-main: #543140;
+      --text-muted: #936476;
+      --border-soft: rgba(255, 175, 200, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 20%, #fff9e6 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, #ffd6e6 0%, transparent 45%),
+        linear-gradient(145deg, var(--bg-1), var(--bg-2) 60%, var(--bg-3));
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Floating cute background items */
+    .bg-floaters {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -50px;
+      opacity: 0.5;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.6;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-112vh) rotate(28deg) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    /* Sound toggle */
+    .sound-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 15;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--border-soft);
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(255, 110, 150, 0.16);
+      cursor: pointer;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 465px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 3px solid #fff;
+      outline: 2px solid var(--border-soft);
+      border-radius: 34px;
+      padding: 30px 26px 26px;
+      text-align: center;
+      box-shadow:
+        0 22px 55px rgba(255, 105, 145, 0.2),
+        0 6px 18px rgba(255, 140, 170, 0.12);
+      animation: cardPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes cardPop {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ffe5ef, #fff0d8);
+      color: var(--primary-hover);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #ffc7da;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(255, 130, 165, 0.14);
+    }
+
+    /* Kawaii Mascot */
+    .mascot-stage {
+      position: relative;
+      width: 156px;
+      height: 150px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mascot-wrap {
+      width: 146px;
+      height: 146px;
+      animation: gentleBounce 2.5s ease-in-out infinite;
+    }
+
+    .mascot-wrap.sad-shake {
+      animation: sadTremble 0.45s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(1.5deg);
+      }
+    }
+
+    @keyframes sadTremble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(-2px) translateY(1px);
+      }
+      75% {
+        transform: translateX(2px) translateY(1px);
+      }
+    }
+
+    .ear-left {
+      transform-origin: 48px 54px;
+      animation: earWiggleL 3s ease-in-out infinite;
+    }
+
+    .ear-right {
+      transform-origin: 92px 54px;
+      animation: earWiggleR 3s ease-in-out infinite;
+    }
+
+    @keyframes earWiggleL {
+      0%, 85%, 100% { transform: rotate(0deg); }
+      92% { transform: rotate(-7deg); }
+    }
+
+    @keyframes earWiggleR {
+      0%, 85%, 100% { transform: rotate(0deg); }
+      92% { transform: rotate(7deg); }
+    }
+
+    .sparkle-float {
+      position: absolute;
+      font-size: 18px;
+      animation: twinkle 1.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.7; }
+      50% { transform: scale(1.2) rotate(12deg); opacity: 1; }
+    }
+
+    .mascot-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 16px rgba(255, 130, 165, 0.24));
+    }
+
+    h1 {
+      font-size: 1.68rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .highlight {
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    .promise-pill {
+      display: inline-block;
+      background: #fff8fa;
+      border: 1.5px dashed #ffb7ce;
+      border-radius: 16px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #b55373;
+      margin-bottom: 20px;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-height: 64px;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      border-radius: 18px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #ff6b98, #ff3872);
+      color: #fff;
+      font-size: 1.06rem;
+      padding: 14px 26px;
+      box-shadow:
+        0 8px 22px var(--primary-glow),
+        inset 0 2px 4px rgba(255, 255, 255, 0.45);
+      z-index: 2;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.07);
+      box-shadow: 0 12px 28px rgba(255, 56, 114, 0.45);
+    }
+
+    .btn-no {
+      background: #fff;
+      color: var(--text-muted);
+      border: 2px solid #f4cfd9;
+      font-size: 0.96rem;
+      padding: 12px 20px;
+      z-index: 3;
+      box-shadow: 0 4px 12px rgba(255, 160, 190, 0.14);
+    }
+
+    .btn-no:hover {
+      background: #fff6f9;
+    }
+
+    .btn-no.dodging {
+      position: fixed;
+      transition: left 0.2s ease-out, top 0.2s ease-out, transform 0.2s ease;
+    }
+
+    .plead-counter {
+      margin-top: 14px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #ba8296;
+      min-height: 18px;
+    }
+
+    /* Success / Date planner screen */
+    .hidden {
+      display: none !important;
+    }
+
+    .section-label {
+      text-align: left;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 14px 0 8px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .chip {
+      background: #fff;
+      border: 2px solid #f6d4df;
+      border-radius: 15px;
+      padding: 10px 8px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover {
+      border-color: #ff9ab7;
+      background: #fff6f9;
+      transform: translateY(-1px);
+    }
+
+    .chip.active {
+      background: #ffe6ef;
+      border-color: var(--primary);
+      color: var(--primary-hover);
+      box-shadow: 0 4px 12px rgba(255, 87, 137, 0.16);
+    }
+
+    .note-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #fff;
+      border: 2px solid #f6d4df;
+      border-radius: 14px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .note-input:focus {
+      border-color: var(--primary);
+    }
+
+    .note-input::placeholder {
+      color: #c29aa9;
+    }
+
+    .summary-box {
+      margin-top: 14px;
+      background: #fff8fa;
+      border: 2px dashed #ffa6c1;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .btn-copy {
+      margin-top: 12px;
+      width: 100%;
+      background: linear-gradient(135deg, #ff6b98, #ff3872);
+      color: #fff;
+      padding: 13px 20px;
+      font-size: 0.98rem;
+      box-shadow: 0 8px 22px var(--primary-glow);
+    }
+
+    .btn-copy:hover {
+      transform: translateY(-2px);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-floaters" id="bgFloaters"></div>
+  <canvas id="confettiCanvas"></canvas>
+  <button class="sound-btn" id="soundBtn" title="Bật/tắt âm thanh dễ thương">🔊</button>
+
+  <main class="card" id="askCard">
+    <div class="badge">🎀 Thư năn nỉ gửi công chúa Trà 🎀</div>
+
+    <div class="mascot-stage">
+      <span class="sparkle-float" style="top: 8px; left: 8px;">✨</span>
+      <span class="sparkle-float" style="top: 14px; right: 10px; animation-delay: 0.6s;">🌸</span>
+
+      <div class="mascot-wrap" id="mascotWrap">
+        <svg class="mascot-svg" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cute Ears -->
+          <g class="ear-left">
+            <ellipse cx="49" cy="36" rx="13" ry="29" transform="rotate(-14 49 36)" fill="#FFFFFF" stroke="#FFB2C8" stroke-width="3.2"/>
+            <ellipse cx="49" cy="38" rx="7" ry="18" transform="rotate(-14 49 38)" fill="#FFD3E1"/>
+          </g>
+          <g class="ear-right">
+            <ellipse cx="101" cy="36" rx="13" ry="29" transform="rotate(14 101 36)" fill="#FFFFFF" stroke="#FFB2C8" stroke-width="3.2"/>
+            <ellipse cx="101" cy="38" rx="7" ry="18" transform="rotate(14 101 38)" fill="#FFD3E1"/>
+          </g>
+
+          <!-- Tiny Pink Bow on Left Ear -->
+          <path d="M35 49 C29 44, 29 55, 35 51 Z" fill="#FF6B98"/>
+          <path d="M37 51 C43 46, 43 57, 37 52 Z" fill="#FF6B98"/>
+          <circle cx="36" cy="51" r="2.8" fill="#FF3872"/>
+
+          <!-- Chubby Head -->
+          <ellipse cx="75" cy="86" rx="48" ry="41" fill="#FFFFFF" stroke="#FFB2C8" stroke-width="3.2"/>
+
+          <!-- Rosy Cheeks + Blush Lines -->
+          <ellipse cx="44" cy="93" rx="9" ry="5.5" fill="#FF9EBB" opacity="0.72"/>
+          <ellipse cx="106" cy="93" rx="9" ry="5.5" fill="#FF9EBB" opacity="0.72"/>
+          <path d="M40 94 L42 91 M44 94 L46 91" stroke="#FF6B98" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M104 94 L106 91 M108 94 L110 91" stroke="#FF6B98" stroke-width="1.5" stroke-linecap="round"/>
+
+          <!-- Happy Sparkling Eyes -->
+          <g id="eyesHappy">
+            <circle cx="56" cy="82" r="6.8" fill="#4E2D3B"/>
+            <circle cx="53.8" cy="79.5" r="2.6" fill="#FFFFFF"/>
+            <circle cx="58.5" cy="84" r="1.2" fill="#FFFFFF"/>
+            <circle cx="94" cy="82" r="6.8" fill="#4E2D3B"/>
+            <circle cx="91.8" cy="79.5" r="2.6" fill="#FFFFFF"/>
+            <circle cx="96.5" cy="84" r="1.2" fill="#FFFFFF"/>
+          </g>
+
+          <!-- Pleading Watery Eyes -->
+          <g id="eyesSad" class="hidden">
+            <circle cx="56" cy="83" r="7.4" fill="#4E2D3B"/>
+            <circle cx="53.5" cy="80" r="3" fill="#FFFFFF"/>
+            <circle cx="58.5" cy="85" r="1.6" fill="#FFFFFF"/>
+            <circle cx="94" cy="83" r="7.4" fill="#4E2D3B"/>
+            <circle cx="91.5" cy="80" r="3" fill="#FFFFFF"/>
+            <circle cx="96.5" cy="85" r="1.6" fill="#FFFFFF"/>
+            <!-- Shimmering Tear Drops -->
+            <path d="M47 90 C44 97, 50 99, 50 93 Z" fill="#8CD8FF"/>
+            <path d="M103 90 C106 97, 100 99, 100 93 Z" fill="#8CD8FF"/>
+          </g>
+
+          <!-- Tiny Nose & Mouth -->
+          <ellipse cx="75" cy="89" rx="3.8" ry="2.6" fill="#FF6B98"/>
+          <path id="mouthCute" d="M68 95 Q71.5 99 75 95 Q78.5 99 82 95" stroke="#4E2D3B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path id="mouthSad" class="hidden" d="M68 98 Q75 92 82 98" stroke="#4E2D3B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+          <!-- Little Paws Holding a Heart -->
+          <ellipse cx="58" cy="116" rx="9" ry="7" fill="#FFFFFF" stroke="#FFB2C8" stroke-width="2.6"/>
+          <ellipse cx="92" cy="116" rx="9" ry="7" fill="#FFFFFF" stroke="#FFB2C8" stroke-width="2.6"/>
+          <path d="M75 123 C75 123 64 115 64 109 C64 105 68 103 71.5 105.5 C73.5 107 75 109.5 75 109.5 C75 109.5 76.5 107 78.5 105.5 C82 103 86 105 86 109 C86 115 75 123 75 123 Z" fill="#FF4D84"/>
+        </svg>
+      </div>
+    </div>
+
+    <h1><span class="highlight">Trà</span> ơi, đi chơi với anh nha? 🥺</h1>
+    <p class="subtitle" id="subtitleText">
+      Hôm nay thiếu Trà là buồn xỉu luôn á. Cho anh xin một buổi hẹn hò siêu ngọt ngào nha!
+    </p>
+
+    <div class="promise-pill" id="promisePill">
+      📸 Hứa chụp 1001 tấm ảnh xinh cho công chúa Trà!
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-yes" id="yesBtn">Đồng ý đi luôn! 💖</button>
+      <button class="btn-no" id="noBtn">Không đâu 😤</button>
+    </div>
+
+    <div class="plead-counter" id="pleadCounter"></div>
+  </main>
+
+  <main class="card hidden" id="successCard">
+    <div class="badge">🎉 Yayyy! Công chúa Trà gật đầu rồi!</div>
+
+    <div class="mascot-stage" style="height: 118px; margin-bottom: 4px;">
+      <div class="mascot-wrap" style="width: 115px; height: 115px;">
+        <svg class="mascot-svg" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="49" cy="36" rx="13" ry="29" transform="rotate(-14 49 36)" fill="#FFFFFF" stroke="#FFB2C8" stroke-width="3.2"/>
+          <ellipse cx="49" cy="38" rx="7" ry="18" transform="rotate(-14 49 38)" fill="#FFD3E1"/>
+          <ellipse cx="101" cy="36" rx="13" ry="29" transform="rotate(14 101 36)" fill="#FFFFFF" stroke="#FFB2C8" stroke-width="3.2"/>
+          <ellipse cx="101" cy="38" rx="7" ry="18" transform="rotate(14 101 38)" fill="#FFD3E1"/>
+          <ellipse cx="75" cy="86" rx="48" ry="41" fill="#FFFFFF" stroke="#FFB2C8" stroke-width="3.2"/>
+          <ellipse cx="44" cy="93" rx="9" ry="5.5" fill="#FF9EBB" opacity="0.78"/>
+          <ellipse cx="106" cy="93" rx="9" ry="5.5" fill="#FF9EBB" opacity="0.78"/>
+          <!-- Happy ^ ^ eyes -->
+          <path d="M49 84 Q56 76 63 84" stroke="#4E2D3B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <path d="M87 84 Q94 76 101 84" stroke="#4E2D3B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <ellipse cx="75" cy="89" rx="3.8" ry="2.6" fill="#FF6B98"/>
+          <path d="M67 95 Q75 104 83 95" stroke="#4E2D3B" stroke-width="2.8" stroke-linecap="round" fill="#FF9EB8"/>
+        </svg>
+      </div>
+    </div>
+
+    <h1 style="margin-bottom: 4px; font-size: 1.5rem;">Cảm ơn <span class="highlight">Trà</span> xinh đẹp 💖</h1>
+    <p class="subtitle" style="margin-bottom: 6px; min-height: auto; font-size: 0.94rem;">
+      Trà chọn lịch hẹn bên dưới để anh chuẩn bị đón công chúa nha!
+    </p>
+
+    <div class="section-label">1. Trà muốn đi đâu chơi nè?</div>
+    <div class="options-grid" id="activityOptions">
+      <button class="chip active" data-value="Đi dạo bờ hồ / công viên 🌳">Dạo bờ hồ / công viên 🌳</button>
+      <button class="chip" data-value="Đi xem phim 🍿">Đi xem phim 🍿</button>
+      <button class="chip" data-value="Ăn đồ nướng / lẩu 🍲">Ăn nướng / lẩu 🍲</button>
+      <button class="chip" data-value="Cafe chill & chụp ảnh 📸">Cafe chụp ảnh 📸</button>
+      <button class="chip" data-value="Đi tô tượng / workshop 🎨">Tô tượng / workshop 🎨</button>
+      <button class="chip" data-value="Đi trung tâm thương mại 🛍️">Trung tâm thương mại 🛍️</button>
+    </div>
+
+    <div class="section-label">2. Khi nào mình đi?</div>
+    <div class="options-grid" id="timeOptions">
+      <button class="chip active" data-value="Tối nay luôn">Tối nay luôn ✨</button>
+      <button class="chip" data-value="Ngày mai">Ngày mai 🌸</button>
+      <button class="chip" data-value="Cuối tuần này">Cuối tuần này 🗓️</button>
+      <button class="chip" data-value="Lúc nào Trà rảnh">Lúc nào Trà rảnh 💕</button>
+    </div>
+
+    <div class="section-label">3. Trà có muốn dặn thêm gì hông? ✍️</div>
+    <input
+      type="text"
+      class="note-input"
+      id="noteInput"
+      placeholder="Ví dụ: Qua đón Trà lúc 7h tối nha..."
+      maxlength="80"
+    />
+
+    <div class="summary-box" id="summaryBox"></div>
+
+    <button class="btn-copy" id="copyBtn">📋 Copy kèo này gửi cho anh</button>
+  </main>
+
+  <script>
+    // 1. Floating cute items
+    const bgFloaters = document.getElementById('bgFloaters');
+    const cuteSymbols = ['💖', '💗', '🌸', '✨', '🎀', '🍓', '💕', '🌷'];
+    for (let i = 0; i < 22; i++) {
+      const span = document.createElement('span');
+      span.className = 'floater';
+      span.textContent = cuteSymbols[i % cuteSymbols.length];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.fontSize = 15 + Math.random() * 16 + 'px';
+      span.style.animationDuration = 6.5 + Math.random() * 7 + 's';
+      span.style.animationDelay = -Math.random() * 10 + 's';
+      bgFloaters.appendChild(span);
+    }
+
+    // 2. Cute synthesized sound effects (Web Audio API)
+    let soundEnabled = true;
+    const soundBtn = document.getElementById('soundBtn');
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', slideTo = null) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + duration);
+      }
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + duration);
+    }
+
+    function playCuteBoing() {
+      playTone(420, 0.14, 'triangle', 620);
+    }
+
+    function playCelebrationChime() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((note, idx) => {
+        setTimeout(() => playTone(note, 0.22, 'sine'), idx * 90);
+      });
+    }
+
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+    });
+
+    // 3. Pleading logic
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const subtitleText = document.getElementById('subtitleText');
+    const promisePill = document.getElementById('promisePill');
+    const pleadCounter = document.getElementById('pleadCounter');
+    const mascotWrap = document.getElementById('mascotWrap');
+    const eyesHappy = document.getElementById('eyesHappy');
+    const eyesSad = document.getElementById('eyesSad');
+    const mouthCute = document.getElementById('mouthCute');
+    const mouthSad = document.getElementById('mouthSad');
+
+    const pleadMessages = [
+      'Ơ kìa Trà ơi, suy nghĩ lại đi mà 🥺',
+      'Đi dạo hóng gió với anh chút xíu thôi nha! 🌸',
+      'Đi với anh một chút thôi, anh hứa ngoan không cãi lời Trà 😭',
+      'Nút "Không" này bị lỗi rồi, Trà bấm nút hồng bên cạnh á 💗',
+      'Trà mà từ chối nữa là thỏ con khóc thiệt đó huhu 🐰💦',
+      'Năn nỉ công chúa Trà lần thứ n luôn á... 🙏💖'
+    ];
+
+    const promises = [
+      '📸 Anh làm phó nháy chụp 1001 tấm cho Trà!',
+      '🧸 Hứa đưa đón tận nơi, che nắng che mưa!',
+      '🍓 Trà thích đi đâu ăn gì anh chiều hết luôn!',
+      '🌷 Chỉ cần Trà vui là anh vui rồi!'
+    ];
+
+    const noBtnTexts = [
+      'Chắc chưa á? 🥺',
+      'Đừng bấm nữa mà 😭',
+      'Bấm nhầm rồi kìa',
+      'Thôi đi mà Trà ơi',
+      'Không thoát được đâu 😆',
+      'Bấm nút hồng đi 💖'
+    ];
+
+    let noCount = 0;
+
+    function dodgeNoButton() {
+      noCount++;
+      playCuteBoing();
+
+      // Switch mascot to sad pleading expression
+      mascotWrap.classList.add('sad-shake');
+      eyesHappy.classList.add('hidden');
+      eyesSad.classList.remove('hidden');
+      mouthCute.classList.add('hidden');
+      mouthSad.classList.remove('hidden');
+
+      // Update pleading message, promise and button text
+      subtitleText.textContent = pleadMessages[(noCount - 1) % pleadMessages.length];
+      promisePill.textContent = promises[(noCount - 1) % promises.length];
+      noBtn.textContent = noBtnTexts[(noCount - 1) % noBtnTexts.length];
+      pleadCounter.textContent = `Số lần anh năn nỉ Trà: ${noCount} lần 🥺`;
+
+      // Grow the Yes button gently
+      const scale = Math.min(1 + noCount * 0.08, 1.55);
+      yesBtn.style.transform = `scale(${scale})`;
+
+      // Move No button to a safe random position inside viewport
+      noBtn.classList.add('dodging');
+      const padding = 20;
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = Math.max(padding, window.innerWidth - btnRect.width - padding);
+      const maxY = Math.max(padding, window.innerHeight - btnRect.height - padding);
+
+      const randomX = padding + Math.random() * (maxX - padding);
+      const randomY = padding + Math.random() * (maxY - padding);
+
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+    }
+
+    noBtn.addEventListener('mouseenter', dodgeNoButton);
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      dodgeNoButton();
+    });
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      dodgeNoButton();
+    }, { passive: false });
+
+    // 4. Success screen & Date Planner
+    const askCard = document.getElementById('askCard');
+    const successCard = document.getElementById('successCard');
+    const summaryBox = document.getElementById('summaryBox');
+    const noteInput = document.getElementById('noteInput');
+    const copyBtn = document.getElementById('copyBtn');
+
+    let selectedActivity = 'Đi dạo bờ hồ / công viên 🌳';
+    let selectedTime = 'Tối nay luôn';
+
+    function updateSummary() {
+      const note = noteInput.value.trim();
+      summaryBox.innerHTML =
+        `<strong>💌 Phiếu chốt kèo của công chúa Trà:</strong><br/>` +
+        `• Hoạt động: <strong>${selectedActivity}</strong><br/>` +
+        `• Thời gian: <strong>${selectedTime}</strong>` +
+        (note ? `<br/>• Lời nhắn: <strong>${note.replace(/</g, '&lt;')}</strong>` : '');
+    }
+
+    function setupChipGroup(containerId, onSelect) {
+      const container = document.getElementById(containerId);
+      container.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        playTone(660, 0.08, 'sine');
+        container.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        onSelect(chip.dataset.value);
+        updateSummary();
+      });
+    }
+
+    setupChipGroup('activityOptions', (val) => (selectedActivity = val));
+    setupChipGroup('timeOptions', (val) => (selectedTime = val));
+    noteInput.addEventListener('input', updateSummary);
+
+    yesBtn.addEventListener('click', () => {
+      playCelebrationChime();
+      askCard.classList.add('hidden');
+      successCard.classList.remove('hidden');
+      updateSummary();
+      launchConfetti();
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const note = noteInput.value.trim();
+      const text =
+        `Trà đồng ý đi chơi với anh rồi nha 💖\n` +
+        `• Đi đâu: ${selectedActivity}\n` +
+        `• Khi nào: ${selectedTime}` +
+        (note ? `\n• Trà dặn thêm: ${note}` : '');
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = '✅ Đã copy! Gửi qua tin nhắn cho anh nha 💕';
+        setTimeout(() => {
+          copyBtn.textContent = '📋 Copy kèo này gửi cho anh';
+        }, 2600);
+      } catch {
+        alert(text);
+      }
+    });
+
+    // 5. Lightweight Confetti
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#ff5789', '#ff85a1', '#ffd166', '#a0e7e5', '#b4f8c8', '#ffc6ff'];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: 7 + Math.random() * 6,
+        h: 10 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: 2.5 + Math.random() * 3.5,
+        speedX: -1.5 + Math.random() * 3,
+        rot: Math.random() * 360,
+        rotSpeed: -4 + Math.random() * 8
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rot += p.rotSpeed;
+        });
+        frames++;
+        if (frames < 190) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
